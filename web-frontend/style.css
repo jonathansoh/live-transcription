@@ -1,0 +1,262 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+}
+
+.status.connected .indicator {
+  background: #4CAF50;
+  animation: pulse 2s infinite;
+}
+
+.status.disconnected .indicator {
+  background: #F44336;
+}
+
+.status.error .indicator {
+  background: #FF9800;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Channels */
+.channels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 30px;
+}
+
+.channel {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.channel:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.channel-header {
+  padding: 15px 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.channel-header h2 {
+  font-size: 18px;
+  margin: 0 0 5px 0;
+}
+
+.channel-label {
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.channel.mic .channel-header {
+  background: #E3F2FD;
+  border-color: #2196F3;
+}
+
+.channel.mic h2 {
+  color: #2196F3;
+}
+
+.channel.speaker .channel-header {
+  background: #FFF3E0;
+  border-color: #FF9800;
+}
+
+.channel.speaker h2 {
+  color: #FF9800;
+}
+
+/* Transcription Area */
+.transcription-area {
+  height: 300px;
+  padding: 20px;
+  overflow-y: auto;
+  background: #fafafa;
+  line-height: 1.8;
+}
+
+.placeholder {
+  color: #999;
+  text-align: center;
+  padding: 100px 20px;
+  font-style: italic;
+}
+
+.final {
+  display: inline;
+  color: #333;
+}
+
+.interim {
+  display: inline;
+  color: #999;
+  font-style: italic;
+}
+
+/* Controls */
+.controls {
+  padding: 20px 30px;
+  border-top: 2px solid #f0f0f0;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 150px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+  background: #4CAF50;
+  color: white;
+}
+
+.btn-secondary {
+  background: #FF9800;
+  color: white;
+}
+
+.btn-tertiary {
+  background: #2196F3;
+  color: white;
+}
+
+/* Stats */
+.stats {
+  padding: 20px 30px;
+  border-top: 2px solid #f0f0f0;
+  display: flex;
+  gap: 30px;
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+  padding: 15px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .channels {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  header h1 {
+    font-size: 20px;
+  }
+}
+
+/* Scrollbar */
+.transcription-area::-webkit-scrollbar {
+  width: 8px;
+}
+
+.transcription-area::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.transcription-area::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.transcription-area::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

@@ -1,0 +1,43 @@
+# Environment files
+.env
+.env.local
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Android
+*.iml
+.gradle/
+local.properties
+.DS_Store
+/build/
+/captures/
+.externalNativeBuild
+.cxx/
+local.properties
+
+# Android generated files
+**/build/
+**/release/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+temp/

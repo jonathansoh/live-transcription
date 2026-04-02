@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Transcription Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 Live Transcription</h1>
+            <div class="status" id="connectionStatus">
+                <span class="indicator"></span>
+                <span id="statusText">Connecting...</span>
+            </div>
+        </header>
+
+        <div class="channels">
+            <div class="channel mic">
+                <div class="channel-header">
+                    <h2>🎙️ Mic (Sales Agent)</h2>
+                    <span class="channel-label">Agent Voice</span>
+                </div>
+                <div class="transcription-area" id="micTranscription">
+                    <p class="placeholder">Waiting for audio...</p>
+                </div>
+            </div>
+
+            <div class="channel speaker">
+                <div class="channel-header">
+                    <h2>🔊 Speaker (Customer)</h2>
+                    <span class="channel-label">Customer Voice</span>
+                </div>
+                <div class="transcription-area" id="speakerTranscription">
+                    <p class="placeholder">Waiting for audio...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="btnExport" class="btn btn-primary">📥 Export Transcript</button>
+            <button id="btnClear" class="btn btn-secondary">🗑️ Clear All</button>
+            <button id="btnHistory" class="btn btn-tertiary">📜 View History</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-label">Total Transcriptions</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Recording Time</span>
+                <span class="stat-value" id="recordingTime">0:00</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
